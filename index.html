@@ -267,7 +267,7 @@ const TAHLIL=["اِلَى حَضْرَةِ النَّبِيِّ الْمُصْط
 function halamanTahlil(){
   return `<div class="baca" style="--u:${ukuran}px"><div class="alat"><a href="#beranda" aria-label="Kembali">‹</a><span>${hijriah()}</span><button onclick="besarHuruf()" aria-label="Ubah ukuran huruf">aA</button></div>
   <div id="geser" hidden><span style="font-size:14px">A</span><input type="range" min="20" max="52" value="${ukuran}" oninput="aturHuruf(this.value)" aria-label="Ukuran huruf Arab"><span style="font-size:26px">A</span></div>
-  <div class="kepala"><h2>Tahlil Attarmasie</h2><p>Bacaan tahlil Tremas</p><small>Ijazah Gus Mu’adz dari Syekh Harir Dimyathi</small></div>
+  <div class="kepala"><h2>Tahlil Attarmasie</h2><p>Bacaan tahlil Tremas</p><small>Ijazah Gus Mu’adz dari Syekh Harist Dimyathi</small></div>
   <article class="lembar" lang="ar"><p class="pusat">﷽</p><hr>
   <h3 class="pusat judulArab">التهليل الترماسيّة</h3><p class="pusat kecil">اَجَازَنَا كُوسْ مُعَاذْ مِنْ اَبِيْهِ شَيْخْ حَرِيصْ دِمْيَاطِيْ التَّرْمَاسِيْ</p><hr>
   ${TAHLIL.map((t,i)=>`${[14,18,19,22].includes(i)?'<hr>':''}<p class="alinea" style="--n:${Math.min(i,6)}">${t}</p>`).join('')}</article></div>`;
