@@ -160,7 +160,7 @@ header{border-radius:0 0 50% 50%/0 0 46px 46px;overflow:hidden;flex-shrink:0}
 #tbAngka span.flip,#tbPutar.flip{animation:balik .45s ease-out}
 #tbInfo{color:var(--redup);font-size:13px;margin:4px 0 10px}
 .tbBawah{margin-top:auto;padding-top:16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-#tbKetuk{width:170px;height:170px;border-radius:50%;border:10px solid transparent;color:#fff;background:linear-gradient(var(--hijau),var(--hijau)) padding-box,conic-gradient(#d4a62a var(--p,0%),var(--ikon) 0) border-box;touch-action:manipulation;cursor:pointer;animation:putar .7s .4s cubic-bezier(.2,1.4,.4,1) backwards}
+#tbKetuk{width:170px;height:170px;border-radius:50%;border:10px solid transparent;color:#fff;background:linear-gradient(var(--hijau),var(--hijau)) padding-box,conic-gradient(#065c3e var(--p,0%),var(--ikon) 0) border-box;touch-action:manipulation;cursor:pointer;animation:putar .7s .4s cubic-bezier(.2,1.4,.4,1) backwards}
 #tbKetuk:active{transform:scale(.94)}
 #tbKetuk svg{width:80px;height:80px}
 .tb button{user-select:none}
@@ -174,6 +174,55 @@ header{border-radius:0 0 50% 50%/0 0 46px 46px;overflow:hidden;flex-shrink:0}
 .kredit{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));font-size:12px;letter-spacing:.5px;animation:pudar 1.3s 2s ease-in both}
 @keyframes pudar{from{opacity:0}}
 .alinea.pusat{text-align:center}
+#jam,#jamIstiwa{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:8px;perspective:300px}
+#jamIstiwa span{width:34px;height:48px;line-height:48px;border-radius:8px;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;color:#ffe9a8;background:linear-gradient(#5d6420 49%,#343a10 49% 51%,#687026 51%);box-shadow:0 4px 8px #0003}
+#jamIstiwa b{font-size:26px;width:8px;color:#ffe9a8}
+#jamIstiwa span.flip{animation:balik .55s cubic-bezier(.3,1.5,.5,1)}
+.duaJam small{display:block;font-size:11px;letter-spacing:1px;margin-top:4px;opacity:.95}
+.masuk #jamIstiwa{animation:putarJam .8s 1.15s both}
+.alat,.kepala,.lembar{width:100%;max-width:820px;margin-inline:auto}
+#geser{width:calc(100% - 32px);max-width:600px;margin-inline:auto}
+.bulat{width:min(74vw,290px,42vh)}
+@media (min-width:600px){
+  #app{max-width:900px}
+  .menu{width:calc(100% - 32px);max-width:640px;align-self:center}
+  .menu a{font-size:14px}
+  .menu i{width:70px;height:70px}
+  nav{font-size:13px}
+}
+@media (orientation:landscape){
+  #app{max-width:1200px;display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  nav{grid-column:1;grid-row:1/3;flex-direction:column;justify-content:space-evenly;border-radius:0 24px 24px 0}
+  main{grid-column:2;grid-row:1;min-height:0}
+  #mini{grid-column:2;grid-row:2}
+  #layar.beranda{flex-direction:row}
+  .beranda header{flex:1 1 0;min-width:0;min-height:0;overflow-y:auto;padding-bottom:30px;border-radius:0 0 46px 46px}
+  .beranda .menu{flex:1 1 0;min-width:0;margin:auto 12px;align-self:center}
+}
+@media (orientation:landscape) and (max-height:560px){
+  .atas img{width:52px;height:52px}
+  .hij b{font-size:28px}
+  .beranda header{padding:8px 12px 16px}
+  .judul h1{font-size:34px;margin-top:-24px}
+  .judul h4{font-size:12px;margin:0}
+  .judul p{font-size:12px}
+  #jam,#jamIstiwa{margin-top:4px}
+  #jam span,#jamIstiwa span{width:24px;height:32px;line-height:32px;font-size:20px}
+  .duaJam small{font-size:9px;margin-top:2px}
+  .beranda .menu{padding:12px 6px;gap:8px 4px}
+  .beranda .menu i{width:44px;height:44px;margin-bottom:3px}
+  .beranda .menu a{font-size:11px}
+  nav{font-size:10px;padding:4px 0}
+  .tbHal .tb{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-content:start}
+  .tb>*{grid-column:1}
+  .tb>.tbBawah{grid-column:2;grid-row:1/span 7;margin:auto 0}
+}
+.tbBawah{grid-template-columns:1fr;row-gap:8px}
+.tbBawah i{display:none}
+.tbBawah .tbReset{grid-row:1;justify-self:end;margin:0}
+#tbKetuk{grid-row:2;justify-self:center;width:clamp(170px,min(72vw,30vh),270px);height:auto;aspect-ratio:1;border-radius:50%}
+*{-webkit-tap-highlight-color:transparent}
+a,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #splash{clip-path:circle(150% at 50% 38%);transition:clip-path .9s cubic-bezier(.7,0,.3,1),visibility .9s}
 #splash.hilang{opacity:1;clip-path:circle(0 at 50% 38%)}
 .bulat{position:relative;animation:putar 1.2s cubic-bezier(.2,1.4,.4,1) both,melayang 2.4s ease-in-out 1.2s infinite alternate}
@@ -220,10 +269,18 @@ const ikon=k=>`<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="$
 const M=[['tawasul','Tawasul Attarmasie'],['asma','Asma’ul Husna'],['tahlil','Tahlil Attarmasie'],['isti','Istighosah Attarmasie'],['quran','Al-Qur’an'],['amalan','Amalan-amalan'],['sholat','Jadwal Sholat'],['bio','Biografi Attarmasie'],['anggota','Data Anggota IAPT'],['tasbih','Tasbih Digital']];
 const masjid='<svg class="masjid" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V65h40V30l5-14 5 14v35h60V48q0-16 30-22V16h2v10q30 6 30 22v8h16q0-30 37-42V4h3v10q37 12 37 42h16v-8q0-16 30-22V16h2v10q30 6 30 22v17h8V30l5-14 5 14v35h44v15z"/></svg>';
 const masjidBesar='<svg class="masjid" viewBox="0 0 400 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 180V112H24V52q6-4 7-20 1 16 7 20v60h22V98q0-22 26-28V60h2v10q26 6 26 28v14h20V92q0-30 38-46 24-10 26-24h4q2 14 26 24 38 16 38 46v20h20V98q0-22 26-28V60h2v10q26 6 26 28v14h22V52q6-4 7-20 1 16 7 20v60h24v68z"/><path d="M204 2a11 11 0 100 20 9 9 0 010-20z"/></svg>';
-function jam(){
-  const el=document.getElementById('jam');
+// WIS = UTC + bujur tempat + perata waktu (matahari di meridian = 12.00)
+function waktuIstiwa(){
+  const R=Math.PI/180, n=Date.now()/864e5+2440587.5-2451545;
+  const g=(357.529+0.98560028*n)*R, q=280.459+0.98564736*n;
+  const L=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*R, e=(23.439-0.00000036*n)*R;
+  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R;
+  const eq=((q-ra+540)%360+360)%360-180;
+  return new Date(Date.now()+(lok[2]+eq)*240000).toISOString().slice(11,19);
+}
+function isiJam(id,t){
+  const el=document.getElementById(id);
   if(!el) return;
-  const t=new Date().toTimeString().slice(0,8);
   if(!el.children.length){
     el.innerHTML=[...t].map(c=>c===':'?'<b>:</b>':`<span>${c}</span>`).join('');
     return;
@@ -234,6 +291,12 @@ function jam(){
     s.textContent=c;
     s.classList.remove('flip'); void s.offsetWidth; s.classList.add('flip');
   });
+}
+function jam(){
+  if(!document.getElementById('jam')) return;
+  isiJam('jamIstiwa',waktuIstiwa());
+  isiJam('jam',new Date(Date.now()+252e5).toISOString().slice(11,19));
+  document.getElementById('tempatWis').textContent=lok[0];
 }
 setInterval(jam,1000);
 const BAIT=[["لَآ إلٰهَ إِلَّا اللّٰهْ لَآ إلٰه إِلَّا اللّٰهْ", "لَآ إلٰه إِلَّا اللّهْ مُحَمَّدٌ رَسُولُ اللهْ"], ["يَا اللهُ يَا حَنَّانُ ثَبِّتْنَا بِالْإِيْمَانْ", "تَوَسَّلْنَا يَامَنَّانْ بِالشَّيْخِ عَبْدِ المَنَّانْ"], ["يَا اللهُ يَا كَرِيمٌ بَعِّدْنَا عَنْ ذَمِيمْ", "تَوَسَّلْنَا يَااللّهُ بِشَيْخِنَا عَبْدِ اللّهْ"], ["يَا اللّٰهُ يَا رَحْمٰنْ فَصِّحْنَا بِاللِّسَانْ", "تَوَسَّلْنَا يَاوَدُودْ بِشَيْخِنَا آمْبَاه مَحْفُوظ"], ["يَا اللّٰهُ يَا وَاقِي جُدْ لَنَا بِالْقِسْطِ", "تَوَسَّلْنَا يَابَاقِي بِشَيْخِنَا دِمْيَاطِي"], ["يَا اللهُ يَاحَلِيمْ أُرْزُقْنَا بِالحِلْمِ", "تَوَسَّلْنَا يَارَزَّاقْ بِشَيْخِنَا عَبْدِ الرَّزَاقْ"], ["یَا اللّٰهُ ياكَرِيمْ أَكْرِمْنَا بالكَرَمْ", "تَوَسَّلْنَا يَاحَمِيدْ بِشَيْخِنَا عَبْدِ الحَمِيدْ"], ["يَا اللّهُ يَا مُجِيبْ ثَبِّتْنَا بِالوَاجِبْ", "تَوَسَلْنَا يَارَقِيبْ بِشَيْخِنَا آمْبَاه حَبِيبْ"], ["يَا اللّٰهُ يَاعَلِيمْ اِنْفَعْنَا بِالعِلْمِ", "تَوَسَّلْنَا يَا عَزِيزْ بِشَيْخِنَا آمْبَاه حَرِيصْ"], ["يَا اللّهُ يَاصَمَدْ حَسِّنَّا بِالأَدَبْ", "تَوَسَّلْنَا يَا عَلِيمْ بِشَيْخِنَا آمْبَاه هَاشِمْ"]];
@@ -468,7 +531,7 @@ function tampil(){
       new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date()).forEach(x=>t[x.type]=x.value);
       if(bulan[t.month-1]) hijri=`${t.day} ${bulan[t.month-1]} ${parseInt(t.year,10)} H`;
     }catch(e){}
-    h=`<header><div class="atas"><span class="hij"><b>${hijri.split(' ')[0]}</b>${hijri.split(' ').slice(1,-2).join(' ')}<br>${hijri.split(' ').slice(-2).join(' ')}</span><img src="${logo}" alt="Logo IAPT"></div><div class="judul"><h1>IAPT</h1><h4>Banyuwangi</h4><p>${masehi}</p><div id="jam" role="timer"></div></div>${masjidBesar}</header><div class="menu">${M.slice(0,9).map((x,i)=>`<a style="--n:${i}" href="#${x[0]}"><i>${ikon(x[0])}</i>${x[1]}</a>`).join('')}</div>`;
+    h=`<header><div class="atas"><span class="hij"><b>${hijri.split(' ')[0]}</b>${hijri.split(' ').slice(1,-2).join(' ')}<br>${hijri.split(' ').slice(-2).join(' ')}</span><img src="${logo}" alt="Logo IAPT"></div><div class="judul"><h1>IAPT</h1><h4>Banyuwangi</h4><p>${masehi}</p><div class="duaJam"><div id="jamIstiwa" role="timer"></div><small>WIS · Jam Istiwa’ <span id="tempatWis"></span></small><div id="jam" role="timer"></div><small>WIB · Waktu Indonesia Barat</small></div></div>${masjidBesar}</header><div class="menu">${M.slice(0,9).map((x,i)=>`<a style="--n:${i}" href="#${x[0]}"><i>${ikon(x[0])}</i>${x[1]}</a>`).join('')}</div>`;
   }
   layar.className=m?'':'beranda'; layar.innerHTML=h; layar.scrollTop=0; jam(); pasangTasbih(id); mundur(); isiTas();
   nav.innerHTML=[['beranda','rumah','Beranda'],['tawasul','tawasul','Tawasul'],['quran','quran','Al-Qur’an'],['tasbih','tasbih','Tasbih']].map(n=>`<a href="#${n[0]}" class="${(m?m[0]:'beranda')===n[0]?'aktif':''}">${ikon(n[1])}<br>${n[2]}</a>`).join('');
