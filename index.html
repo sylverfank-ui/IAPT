@@ -223,6 +223,72 @@ header{border-radius:0 0 50% 50%/0 0 46px 46px;overflow:hidden;flex-shrink:0}
 #tbKetuk{grid-row:2;justify-self:center;width:clamp(170px,min(72vw,30vh),270px);height:auto;aspect-ratio:1;border-radius:50%}
 *{-webkit-tap-highlight-color:transparent}
 a,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (orientation:portrait) and (max-width:599px){
+  .beranda header{min-height:0;padding-bottom:clamp(55px,11svh,140px)}
+  .tbHal .alat,.jadwalHal .alat{padding:6px 16px}
+  .tbHal .kepala,.jadwalHal .kepala{padding:0 16px 1.2svh}
+  .tbHal .kepala h2,.jadwalHal .kepala h2{font-size:clamp(18px,3svh,27px)}
+  .tbHal .kepala h2::after,.jadwalHal .kepala h2::after{margin:.5svh auto}
+  .tbHal .tb{padding:1.2svh 16px}
+  #tbAngka span{width:clamp(34px,6svh,52px);height:clamp(44px,8svh,74px);line-height:clamp(44px,8svh,74px);font-size:clamp(30px,5.4svh,48px)}
+  #tbPutar{margin-top:.4svh;font-size:clamp(28px,5svh,56px)}
+  .tbLabel{font-size:10px}#tbInfo{margin:0 0 .5svh}
+  .tbAtur{margin:0}.tbAtur input[type=range]{height:30px}#tbCp{padding:4px}
+  .tbCepat button{padding:3px 14px}
+  .tbBawah{padding-top:.5svh;row-gap:0}
+  .tbBawah .tbReset{width:40px;height:40px}
+  .tb #tbKetuk{width:clamp(130px,24svh,230px)}
+  #mundur{font-size:clamp(24px,4.4svh,40px);margin:0 0 .6svh}
+  .jadwalHal .kepala select,.jadwalHal .gps{padding:5px 12px}
+  .jadwalHal .jadwal{padding:1svh 16px;border-radius:24px 24px 0 0}
+  .hari{margin-bottom:.4svh}.hari button{height:32px}
+  .wkt{padding:.65svh 14px;font-size:clamp(13px,2.1svh,16px)}
+  .catatan{font-size:10px;margin-top:.6svh;line-height:1.3}
+}
+.jadwalHal{display:flex;flex-direction:column}.jadwalHal .jadwal{flex:1}
+@media (orientation:portrait) and (max-width:599px){
+  .tbHal .alat,.jadwalHal .alat{padding:2.2svh 16px 1svh}
+  .tbHal .alat span,.jadwalHal .alat span{font-size:clamp(14px,2.1svh,17px);padding:8px 20px}
+  .tbHal .kepala h2,.jadwalHal .kepala h2{font-size:clamp(23px,4svh,33px)}
+  .tbHal .kepala h2::after,.jadwalHal .kepala h2::after{margin:1svh auto}
+  .tbHal .kepala{padding:1svh 16px 6.5svh}
+  .jadwalHal .kepala{padding:1svh 16px 3svh}
+  .jadwalHal .jadwal{display:flex;flex-direction:column;padding-top:1.8svh;padding-bottom:1.5svh}
+  .jadwalHal .wkt{flex:1;align-items:center;max-height:56px}
+  .jadwalHal .catatan{margin-top:auto;padding-top:1svh}
+}
+@media (orientation:portrait) and (max-width:599px) and (min-height:700px){.tbHal .kepala{padding-bottom:9svh}.jadwalHal .kepala{padding-bottom:4svh}}
+.bio{direction:ltr;font-family:"DM Sans",sans-serif;font-size:calc(var(--u)*.55);line-height:1.6}
+.bio h3{margin:18px 0 8px;color:var(--hijau);font-size:1.1em}
+.bio ul{padding-left:20px}.bio li{margin:6px 0}
+.bio cite{display:block;font-size:.75em;color:var(--redup);margin-top:6px}
+.kartu{background:var(--ikon);border-radius:18px;padding:0 14px;margin-bottom:10px;animation:naik .5s calc(.5s + var(--n)*.09s) backwards}
+.kartu summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;font-weight:700;cursor:pointer;list-style:none}
+.kartu summary::-webkit-details-marker{display:none}
+.kartu summary::after{content:"+";font-size:1.5em;color:var(--hijau);transition:transform .3s}
+.kartu[open] summary::after{transform:rotate(45deg)}
+.kartu summary small{display:block;font-weight:400;color:var(--redup);font-size:.85em}
+.kartu[open]{padding-bottom:12px}
+.kartu[open]>ul{animation:naik .4s both}
+.saklar{position:relative;width:74px;height:36px;border:2px solid #ffffff70;border-radius:30px;background:#7fd3f7;cursor:pointer;overflow:hidden;transition:background .5s;flex-shrink:0}
+.saklar b{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#ffd23f;box-shadow:0 0 10px 3px #ffd23f99;transition:transform .5s cubic-bezier(.3,1.5,.5,1),background .5s,box-shadow .5s}
+.saklar i{position:absolute;border-radius:50%;background:#fff;transition:opacity .5s,transform .5s}
+.saklar i:nth-child(1){width:22px;height:9px;border-radius:9px;right:9px;top:8px}
+.saklar i:nth-child(2){width:16px;height:7px;border-radius:9px;right:20px;top:19px}
+.saklar i:nth-child(3){display:none}
+.saklar[aria-checked="true"]{background:#14213d}
+.saklar[aria-checked="true"] b{transform:translateX(38px) rotate(-30deg);background:transparent;box-shadow:inset -8px -5px 0 #f4f1d0}
+.saklar[aria-checked="true"] i{width:3px;height:3px;border-radius:50%;animation:kedip 1.6s infinite alternate}
+.saklar[aria-checked="true"] i:nth-child(1){right:52px;top:7px}
+.saklar[aria-checked="true"] i:nth-child(2){right:40px;top:21px;animation-delay:.6s}
+.saklar[aria-checked="true"] i:nth-child(3){display:block;right:58px;top:19px;animation-delay:1s}
+@keyframes kedip{to{opacity:.2}}
+header,.baca{transition:filter .5s}
+:root[data-theme="dark"] header{background:linear-gradient(165deg,#06121f,#0a2e33 55%,#0f4a3c)}
+:root[data-theme="dark"] .baca{background:linear-gradient(#06121f,#0b3a30 320px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:linear-gradient(165deg,#06121f,#0a2e33 55%,#0f4a3c)}:root:not([data-theme="light"]) .baca{background:linear-gradient(#06121f,#0b3a30 320px)}}
+.atas{position:relative}
+.atas .saklar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.82)}
 #splash{clip-path:circle(150% at 50% 38%);transition:clip-path .9s cubic-bezier(.7,0,.3,1),visibility .9s}
 #splash.hilang{opacity:1;clip-path:circle(0 at 50% 38%)}
 .bulat{position:relative;animation:putar 1.2s cubic-bezier(.2,1.4,.4,1) both,melayang 2.4s ease-in-out 1.2s infinite alternate}
@@ -415,7 +481,7 @@ const tzLok=()=>lok[4]??7;
 function halamanSholat(){
   const d=sekarang(); d.setDate(d.getDate()+geserHari);
   const pilihan=KOTA.map(k=>`<option ${k[0]===lok[0]?'selected':''}>${k[0]}</option>`).join('')+(lok[4]!==undefined?'<option selected>Lokasi saya</option>':'');
-  return `<div class="baca">${atas()}<div class="kepala"><h2>Jadwal Sholat</h2><p id="berikut"></p><div id="mundur"></div>
+  return `<div class="baca jadwalHal">${atas()}<div class="kepala"><h2>Jadwal Sholat</h2><p id="berikut"></p><div id="mundur"></div>
   <select aria-label="Pilih lokasi" onchange="pilihKota(this.value)">${pilihan}</select> <button class="gps" onclick="pakaiGps()" aria-label="Pakai lokasi HP">⌖</button><p id="pesan"></p></div>
   <div class="lembar jadwal"><div class="hari"><button onclick="hari(-1)" aria-label="Hari sebelumnya">‹</button><b>${d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b><button onclick="hari(1)" aria-label="Hari berikutnya">›</button></div>
   ${sholat(d,lok[1],lok[2],lok[3],tzLok()).map((w,i)=>`<div class="wkt" data-n="${w[0]}" style="--n:${i}"><span>${w[0]}</span><b>${w[1]}</b></div>`).join('')}
@@ -492,6 +558,45 @@ function halamanIsti(){
   <div class="kepala"><h2>Istighosah Attarmasie</h2><p>Al-Istighotsah &amp; Tahlil</p></div>
   <article class="lembar" lang="ar"><p class="pusat">﷽</p><hr>${ISTI}</article></div>`;
 }
+// Beranda: desain tetap, hanya diskalakan bila layar HP kurang tinggi
+function pas(){
+  const bagian=[...layar.children];
+  bagian.forEach(x=>x.style.zoom='');
+  if(layar.className!=='beranda'||!matchMedia('(orientation:portrait) and (max-width:599px)').matches) return;
+  for(let z=.98;z>=.68 && layar.scrollHeight>layar.clientHeight+1;z-=.02) bagian.forEach(x=>x.style.zoom=z);
+}
+addEventListener('resize',pas);
+if(document.fonts) document.fonts.ready.then(()=>pas());
+const AWAL=`<p>Perguruan Islam Pondok Tremas berada di Desa Tremas, Kecamatan Arjosari, Pacitan, Jawa Timur. Perintisnya KH Abdul Manan Dipomenggolo. Sepulang mondok di Tegalsari, Ponorogo, ia mendirikan pesantren di Semanten, di utara kota Pacitan.</p><p>Dengan pertimbangan keluarga, jauh dari pusat pemerintahan, dan suasana yang lebih tenang untuk belajar, pesantren itu dipindahkan ke Tremas sekitar 1830. Dari nama desa inilah sebutan “Pondok Tremas” berasal.</p><p>Nama “Perguruan Islam” dipakai untuk menegaskan pondok sebagai tempat berguru.</p><cite>pondoktremas.com, NU Online</cite>`;
+const BIO=[
+['KH Abdul Manan Dipomenggolo','1830–1862',`<ul><li>Bernama kecil Raden Bagus Darso, putra Raden Ngabehi Dipomenggolo.</li><li>Berguru kepada KH Hasan Besari di Tegalsari, Ponorogo.</li><li>Sekitar 1850 belajar di Al-Azhar, Mesir, antara lain kepada Grand Syekh Ibrahim al-Bajuri. Ia dikenal sebagai salah satu pelajar Indonesia pertama di sana.</li><li>Menurut KH Maimoen Zubair, ia termasuk ulama pertama yang membawa dan mempopulerkan kitab Ithaf Sadat al-Muttaqin, syarah Ihya’ Ulumuddin.</li><li>Wafat pada Jumat pekan pertama Syawal 1282 H, dimakamkan di Semanten. Ia meninggalkan tujuh putra, di antaranya KH Abdullah.</li></ul>`],
+['KH Abdullah','1862–1894',`<ul><li>Mendapat pelajaran dasar dari ayahnya, lalu berhaji dan menuntut ilmu di Makkah beberapa tahun.</li><li>Santri mulai datang dari Salatiga, Purworejo, Kediri, dan daerah lain dengan berjalan kaki melewati gunung dan hutan.</li><li>Asrama baru dibangun, yang kelak dikenal sebagai “Pondok Wetan”. Santri senior yang cakap dilibatkan membimbing santri baru.</li><li>Semua putra laki-lakinya dikirim belajar ke Makkah, dimulai dari Muhammad Mahfudz.</li></ul>`],
+['KH Dimyathi, “Mbah Guru”','1894–1934',`<ul><li>Putra KH Abdullah dan adik Syekh Mahfudz. Ia juga belajar di Makkah.</li><li>Masanya disebut <b>Masa Keemasan I</b>. Santri datang dari berbagai daerah, diperkirakan mencapai 3.000-an.</li><li>Kediamannya yang bertiang empat masih terjaga dan dikenal sebagai “Ndalem Paguron Soko Papat”.</li><li>Berbesan dengan KH Hasyim Asy’ari, pendiri NU.</li></ul>`],
+['KH Hamid Dimyathi','1934–1948',`<ul><li>Putra KH Dimyathi.</li><li>Membenahi organisasi pondok, membuka Madrasah Salafiyah, memasukkan pelajaran umum, dan mendirikan perpustakaan.</li><li>Aktif sebagai anggota KNIP dan tokoh Masyumi.</li><li>Pada peristiwa Madiun 1948 ia gugur dibunuh PKI dalam perjalanan menuju Yogyakarta.</li><li>Sesudahnya banyak santri pulang demi keselamatan, dan pondok mengalami masa vakum beberapa tahun tanpa figur kiai.</li></ul>`],
+['KH Habib dan KH Haris Dimyathi','1948–1997',`<ul><li>Keduanya adik KH Hamid, belajar di Krapyak, Yogyakarta, kepada KH Ali Ma’shum.</li><li>Bersama KH Hasyim Ihsan mereka membangun kembali pondok dengan pembagian tugas: KH Habib memimpin seluruh lembaga pendidikan, KH Haris mengembangkan metode pengajaran, dan KH Hasyim menangani bidang sosial-spiritual.</li><li>Santri kembali ramai hingga sekitar 2.500. Masa ini disebut <b>Masa Keemasan II</b>.</li></ul>`],
+['KH Fuad Habib dan KH Luqman Harits','1997–sekarang',`<ul><li>Meneruskan kepengasuhan bersama KH Mahrus Hasyim (wafat 2006).</li><li>Merenovasi masjid sejak 1998, diresmikan Presiden Susilo Bambang Yudhoyono pada 2006.</li><li>Membangun madrasah, asrama, serta laboratorium komputer dan bahasa, dan memperbarui kurikulum.</li><li>Status Pesantren Mu’adalah diperoleh 2006 dan diperkuat 2014.</li></ul>`]];
+const LAIN=[
+['Syekh Mahfudz At-Tarmasi',`<ul><li>Putra KH Abdullah, lahir di Tremas pada 12 Jumadil Awal 1285 H.</li><li>Berguru terutama kepada Syekh Abu Bakar Syatha di Makkah, lalu mengajar di Masjidil Haram.</li><li>Ahli hadis dan pemegang sanad Shahih al-Bukhari.</li><li>Muridnya antara lain KH Hasyim Asy’ari, KH Wahab Hasbullah, KH Bisri Syansuri, KH Ma’shum Lasem, KH Abbas Buntet, dan KH Asnawi Kudus.</li><li>Karyanya berbahasa Arab, di antaranya Manhaj Dzawi an-Nazhar, Muhibah Dzi al-Fadhl, Nail al-Ma’mul, dan as-Siqayah al-Mardhiyyah.</li><li>Wafat di Makkah pada awal Rajab 1338 H dan dimakamkan di Ma’la.</li></ul><cite>NU Online Jatim, pondoktremas.com</cite>`],
+['Perkembangan terkini',`<ul><li>16 April 2026: Menteri Agama meresmikan IAI Attarmasi.</li><li>April 2026: Menteri Agama mendukung pengusulan KH Abdul Manan sebagai Pahlawan Nasional.</li><li>30 April 2026: Wapres Gibran berkunjung dan mendorong santri menguasai AI.</li><li>30 September 2026: KH Luqman ditetapkan sebagai Ketua PBNU 2026–2031.</li></ul><cite>pondoktremas.com, Ma’had Aly Al-Tarmasi</cite>`],
+['Catatan perbedaan sumber',`<ul><li>Halaman pengasuh situs pondok menulis periode pertama 1820–1862, sumber lain menulis 1830.</li><li>Syawal 1282 H jatuh sekitar 1866, tidak cocok dengan akhir periode 1862.</li><li>Tahun wafat KH Dimyathi: ada yang menulis 1934, ada juga 1356 H (sekitar 1937).</li></ul>`]];
+function halamanBio(){
+  const kartu=(j,w,isi,i,buka)=>`<details class="kartu" style="--n:${i}" ${buka?'open':''}><summary><span>${j}${w?`<small>${w}</small>`:''}</span></summary>${isi}</details>`;
+  return `<div class="baca" style="--u:${ukuran}px"><div class="alat"><a href="#beranda" aria-label="Kembali">‹</a><span>${hijriah()}</span><button onclick="besarHuruf()" aria-label="Ubah ukuran huruf">aA</button></div>
+  <div id="geser" hidden><span style="font-size:14px">A</span><input type="range" min="20" max="52" value="${ukuran}" oninput="aturHuruf(this.value)" aria-label="Ukuran huruf"><span style="font-size:26px">A</span></div>
+  <div class="kepala"><h2>Biografi Attarmasie</h2><p>Pondok Tremas Pacitan (1830–2026)</p></div>
+  <article class="lembar bio">${AWAL}<h3>Para pengasuh</h3>${BIO.map((b,i)=>kartu(`${i+1}. ${b[0]}`,b[1],b[2],i,i===0)).join('')}<cite>Sumber periode pengasuh: pondoktremas.com/pengasuh</cite><h3>Lainnya</h3>${LAIN.map((b,i)=>kartu(b[0],'',b[1],i+6)).join('')}</article></div>`;
+}
+const gelap=()=>{
+  const t=document.documentElement.dataset.theme;
+  return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+};
+try{ const t=localStorage.getItem('tema'); if(t) document.documentElement.dataset.theme=t; }catch(e){}
+function gantiTema(tombol){
+  const t=gelap()?'light':'dark';
+  document.documentElement.dataset.theme=t;
+  tombol.setAttribute('aria-checked',t==='dark');
+  try{ localStorage.setItem('tema',t); }catch(e){}
+}
 function halamanTawasul(){
   return `<div class="baca" style="--u:${ukuran}px"><div class="alat"><a href="#beranda" aria-label="Kembali">‹</a><span>${hijriah()}</span><button onclick="besarHuruf()" aria-label="Ubah ukuran huruf">aA</button></div>
   <div id="geser" hidden><span style="font-size:14px">A</span><input type="range" min="20" max="52" value="${ukuran}" oninput="aturHuruf(this.value)" aria-label="Ukuran huruf Arab"><span style="font-size:26px">A</span></div>
@@ -521,6 +626,8 @@ function tampil(){
     h=halamanTasbih();
   }else if(id==='isti'){
     h=halamanIsti();
+  }else if(id==='bio'){
+    h=halamanBio();
   }else if(m){
     h=`<header class="bar"><a href="#beranda" aria-label="Kembali">‹</a><h2>${m[1]}</h2>${masjid}</header><section class="isi"><i>${ikon(id)}</i><h3>${m[1]}</h3><p>Isi menu ini belum ditambahkan.</p></section>`;
   }else{
@@ -531,9 +638,9 @@ function tampil(){
       new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date()).forEach(x=>t[x.type]=x.value);
       if(bulan[t.month-1]) hijri=`${t.day} ${bulan[t.month-1]} ${parseInt(t.year,10)} H`;
     }catch(e){}
-    h=`<header><div class="atas"><span class="hij"><b>${hijri.split(' ')[0]}</b>${hijri.split(' ').slice(1,-2).join(' ')}<br>${hijri.split(' ').slice(-2).join(' ')}</span><img src="${logo}" alt="Logo IAPT"></div><div class="judul"><h1>IAPT</h1><h4>Banyuwangi</h4><p>${masehi}</p><div class="duaJam"><div id="jamIstiwa" role="timer"></div><small>WIS · Jam Istiwa’ <span id="tempatWis"></span></small><div id="jam" role="timer"></div><small>WIB · Waktu Indonesia Barat</small></div></div>${masjidBesar}</header><div class="menu">${M.slice(0,9).map((x,i)=>`<a style="--n:${i}" href="#${x[0]}"><i>${ikon(x[0])}</i>${x[1]}</a>`).join('')}</div>`;
+    h=`<header><div class="atas"><span class="hij"><b>${hijri.split(' ')[0]}</b>${hijri.split(' ').slice(1,-2).join(' ')}<br>${hijri.split(' ').slice(-2).join(' ')}</span><button class="saklar" role="switch" aria-checked="${gelap()}" aria-label="Mode malam" onclick="gantiTema(this)"><i></i><i></i><i></i><b></b></button><img src="${logo}" alt="Logo IAPT"></div><div class="judul"><h1>IAPT</h1><h4>Banyuwangi</h4><p>${masehi}</p><div class="duaJam"><div id="jamIstiwa" role="timer"></div><small>WIS · Jam Istiwa’ <span id="tempatWis"></span></small><div id="jam" role="timer"></div><small>WIB · Waktu Indonesia Barat</small></div></div>${masjidBesar}</header><div class="menu">${M.slice(0,9).map((x,i)=>`<a style="--n:${i}" href="#${x[0]}"><i>${ikon(x[0])}</i>${x[1]}</a>`).join('')}</div>`;
   }
-  layar.className=m?'':'beranda'; layar.innerHTML=h; layar.scrollTop=0; jam(); pasangTasbih(id); mundur(); isiTas();
+  layar.className=m?'':'beranda'; layar.innerHTML=h; layar.scrollTop=0; jam(); pasangTasbih(id); mundur(); isiTas(); pas();
   nav.innerHTML=[['beranda','rumah','Beranda'],['tawasul','tawasul','Tawasul'],['quran','quran','Al-Qur’an'],['tasbih','tasbih','Tasbih']].map(n=>`<a href="#${n[0]}" class="${(m?m[0]:'beranda')===n[0]?'aktif':''}">${ikon(n[1])}<br>${n[2]}</a>`).join('');
 }
 const layar=document.getElementById('layar'),nav=document.getElementById('nav');
